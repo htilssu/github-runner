@@ -1,0 +1,19 @@
+# Needs secret HOOMMI_RUNNER_PAT (hoommi org: Self-hosted runners read/write).
+name: Hoommi
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency: hoommi
+
+jobs:
+  runner:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: htilssu/github-runner-action@main
+        with:
+          token: ${{ secrets.HOOMMI_RUNNER_PAT }}
+          url: https://github.com/hoommi
+          labels: hoommi
+          concurrent: 2
