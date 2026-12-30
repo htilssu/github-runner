@@ -19,7 +19,7 @@ jobs:
           token: ${{ secrets.HOOMMI_RUNNER_PAT }}
           url: https://github.com/hoommi
           labels: hoommi
-          concurrent: 2
+          concurrent: 4
 
   runner_2:
     needs: runner
@@ -31,7 +31,7 @@ jobs:
           token: ${{ secrets.HOOMMI_RUNNER_PAT }}
           url: https://github.com/hoommi
           labels: hoommi
-          concurrent: 2
+          concurrent: 4
 
   runner_3:
     needs: runner_2
@@ -43,7 +43,7 @@ jobs:
           token: ${{ secrets.HOOMMI_RUNNER_PAT }}
           url: https://github.com/hoommi
           labels: hoommi
-          concurrent: 2
+          concurrent: 4
 
   runner_4:
     needs: runner_3
@@ -55,7 +55,7 @@ jobs:
           token: ${{ secrets.HOOMMI_RUNNER_PAT }}
           url: https://github.com/hoommi
           labels: hoommi
-          concurrent: 2
+          concurrent: 4
 
   restart:
     needs: runner_4
