@@ -1,4 +1,6 @@
 # Needs secret HOOMMI_RUNNER_PAT (hoommi org: Self-hosted runners read/write).
+# Runs 4 runner jobs one after another (each ~5h50m), then dispatches itself
+# again, same as tgl-sol.yml.
 name: Hoommi
 on:
   workflow_dispatch:
@@ -10,6 +12,7 @@ concurrency: hoommi
 jobs:
   runner:
     runs-on: ubuntu-latest
+    continue-on-error: true
     steps:
       - uses: htilssu/github-runner-action@main
         with:
@@ -17,3 +20,52 @@ jobs:
           url: https://github.com/hoommi
           labels: hoommi
           concurrent: 2
+
+  runner_2:
+    needs: runner
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: htilssu/github-runner-action@main
+        with:
+          token: ${{ secrets.HOOMMI_RUNNER_PAT }}
+          url: https://github.com/hoommi
+          labels: hoommi
+          concurrent: 2
+
+  runner_3:
+    needs: runner_2
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: htilssu/github-runner-action@main
+        with:
+          token: ${{ secrets.HOOMMI_RUNNER_PAT }}
+          url: https://github.com/hoommi
+          labels: hoommi
+          concurrent: 2
+
+  runner_4:
+    needs: runner_3
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: htilssu/github-runner-action@main
+        with:
+          token: ${{ secrets.HOOMMI_RUNNER_PAT }}
+          url: https://github.com/hoommi
+          labels: hoommi
+          concurrent: 2
+
+  restart:
+    needs: runner_4
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - name: Workflow Dispatch
+        uses: benc-uk/workflow-dispatch@v1.3.1
+        with:
+          workflow: 'hoommi.yml'
+          token: ${{ secrets.GITHUB_TOKEN }}
+          ref: 'main'
